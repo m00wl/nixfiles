@@ -4,9 +4,16 @@ let
   occ = "${config.services.nextcloud.occ}/bin/nextcloud-occ";
   user = config.services.borgbackup.jobs.nextcloud-seven.user;
   group = config.services.borgbackup.jobs.nextcloud-seven.group;
+  datadir = config.services.nextcloud.datadir;
+  db = "${datadir}/nextcloud.db";
+  dbBackup = "/tmp/nextcloud.db.backup";
 
   makeBorgJob = target: {
-    paths = config.services.nextcloud.datadir;
+    paths = [
+      datadir
+      dbBackup
+    ];
+    exclude = [ "${datadir}/nextcloud.db*" ];
     environment.BORG_RSH = "ssh -i /root/borgbackup/id_ed25519_borg_${target}";
     encryption = {
       mode = "repokey";
@@ -14,15 +21,19 @@ let
     };
     compression = "auto,lzma";
     readWritePaths = [
-      config.services.nextcloud.datadir
+      datadir
       lock
     ];
+
     preHook = ''
       exec 200>${lock}
       ${pkgs.util-linux}/bin/flock -x 200
       ${occ} maintenance:mode --on
+      ${pkgs.sqlite}/bin/sqlite3 "${db}" ".backup '${dbBackup}'"
     '';
+
     postHook = ''
+      rm -f "${dbBackup}"
       ${occ} maintenance:mode --off
       exec 200>&-
     '';
