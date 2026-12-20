@@ -39,7 +39,7 @@
       enable = true;
       hostName = "nc.lum.me";
       https = true;
-      package = pkgs.nextcloud33;
+      package = pkgs.nextcloud35;
       config.dbtype = "sqlite";
       settings = {
         trusted_proxies = [ "192.168.0.3" ];
