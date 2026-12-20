@@ -42,11 +42,6 @@
     onShutdown = "shutdown";
   };
 
-  # UEFI firmware support in libvirt.
-  systemd.tmpfiles.rules = [
-    "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware"
-  ];
-
   hardware.ksm.enable = true;
 
   powerManagement.powertop.enable = true;
