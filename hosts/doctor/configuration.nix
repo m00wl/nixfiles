@@ -25,5 +25,5 @@
   # List packages installed in system profile.
   environment.systemPackages = builtins.attrValues { inherit (pkgs) vim wget; };
 
-  system.stateVersion = "26.06";
+  system.stateVersion = "26.11";
 }

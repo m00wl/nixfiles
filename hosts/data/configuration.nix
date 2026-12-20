@@ -40,10 +40,7 @@
       hostName = "nc.lum.me";
       https = true;
       package = pkgs.nextcloud33;
-      config = {
-        dbtype = "sqlite";
-        adminpassFile = "/etc/nextcloud-admin-pass";
-      };
+      config.dbtype = "sqlite";
       settings = {
         trusted_proxies = [ "192.168.0.3" ];
         overwriteprotocol = "https";
